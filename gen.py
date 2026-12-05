@@ -20,7 +20,7 @@ def F(size, bold=True):
     name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
     return ImageFont.truetype(FD + name, size)
 
-img = Image.new("RGB", (W, H), IVORY)
+img = Image.new("RGB", (W, H), OLIVE_D)
 d = ImageDraw.Draw(img)
 
 def rect(x0, y0, x1, y1, fill, outline=None, width=1):
@@ -52,65 +52,65 @@ def chip(x, y, label, fill, fg=WHITE, font=None):
     d.text((x + 7, y + 3), label, font=font, fill=fg)
     return x + w
 
-# ---- top ticker ----
-rect(0, 0, W, 36, OLIVE_D)
+# ---- bottom ticker (pale ivory strip) ----
+rect(52, 986, W, H, IVORY)
 ticker = ("FRIDAY 4 DEC 2026  •  PAPUA TOLL 64  •  HORMUZ CLAIM UNVERIFIED  •  "
           "US JOBS -6,000  •  RBI 6.00%  •  BTC ~$51,100")
-d.text((12, 9), ticker, font=F(14), fill=IVORY)
+d.text((64, 996), ticker, font=F(14), fill=INK)
 
-# ---- right vertical masthead (dark olive) ----
-rect(972, 36, W, H, OLIVE_D)
+# ---- left vertical masthead (pale ivory, inverted) ----
+rect(0, 0, 52, H, IVORY)
 mast = Image.new("RGBA", (940, 52), (0, 0, 0, 0))
 md = ImageDraw.Draw(mast)
 md.text((8, 10), "WORLD NEWS — FRIDAY 4 DEC 2026 — 41 STORIES",
-        font=F(24), fill=IVORY)
+        font=F(24), fill=OLIVE_D)
 mast = mast.rotate(90, expand=True)
-img.paste(mast, (972, 44), mast)
+img.paste(mast, (0, 44), mast)
 d = ImageDraw.Draw(img)
 
-# ---- hero left-top: story 1 Papua ----
-rect(0, 36, 398, 250, OLIVE_P)
-# mountain scene band
-d.polygon([(0, 250), (70, 205), (130, 250)], fill=OLIVE_M)
-d.polygon([(90, 250), (190, 198), (285, 250)], fill=OLIVE)
-d.polygon([(235, 250), (325, 212), (398, 250)], fill=(64, 80, 42))
-d.ellipse([330, 52, 372, 94], fill=GOLD)
-chip(12, 46, "1  INDONESIA · PAPUA", RUST, font=F(13))
-d.text((12, 72), "UNREST TOLL", font=F(34), fill=INK)
-d.text((12, 108), "64 DEAD", font=F(44), fill=OLIVE_D)
-text_block(12, 156, "Police said Friday: 62 dead in Papua + 2 in Kendari; "
-           "69 injured, 11,111 displaced; 39 dead in Wamena. Unrest mainly 1–2 Dec.",
-           F(13, False), INK, 372, 16, 3)
-chip(12, 224, "Reuters · AP — OFFICIAL", IVORY, fg=INK, font=F(11))
-
-# ---- hero right of it: story 5 Hormuz claim ----
-rect(398, 36, 656, 250, (247, 232, 205))
-chip(410, 46, "5  IRAN · HORMUZ", RUST, font=F(13))
-chip(548, 46, "CLAIM", OLIVE_D, font=F(13))
-d.text((410, 72), "3 TANKERS 'HIT", font=F(27), fill=INK)
-d.text((410, 102), "MINES, BURNED'", font=F(27), fill=INK)
-text_block(410, 136, "IRGC claimed Friday three tankers hit mines overnight: "
+# ---- hero left-top: story 5 Hormuz claim (pale) ----
+rect(52, 0, 340, 200, (247, 232, 205))
+chip(64, 10, "5  IRAN · HORMUZ", RUST, font=F(13))
+chip(202, 10, "CLAIM", OLIVE_D, font=F(13))
+d.text((64, 36), "3 TANKERS 'HIT", font=F(27), fill=INK)
+d.text((64, 66), "MINES, BURNED'", font=F(27), fill=INK)
+text_block(64, 100, "IRGC claimed Friday three tankers hit mines overnight: "
            "2 north of Khasab, 1 near Musandam. No names or casualties given; "
            "NOT independently verified.",
-           F(12, False), INK, 234, 15, 5)
+           F(12, False), INK, 264, 15, 5)
 # tanker silhouette + waves
-d.text((410, 212), "AP · Arab News", font=F(11), fill=(70, 66, 48))
-d.polygon([(500, 224), (640, 224), (626, 238), (514, 238)], fill=OLIVE_D)
-rect(566, 208, 600, 224, OLIVE_D)
-rect(528, 215, 556, 224, RUST)
-for wx in range(500, 646, 24):
-    d.arc([wx, 234, wx + 20, 245], 180, 360, fill=OLIVE, width=3)
+d.text((64, 176), "AP · Arab News", font=F(11), fill=(70, 66, 48))
+d.polygon([(170, 178), (326, 178), (312, 192), (184, 192)], fill=OLIVE_D)
+rect(246, 162, 280, 178, OLIVE_D)
+rect(206, 169, 234, 178, RUST)
+for wx in range(170, 326, 24):
+    d.arc([wx, 188, wx + 20, 199], 180, 360, fill=OLIVE, width=3)
 
-# ---- ivory number strip, middle ----
-rect(0, 250, 656, 298, IVORY, outline=OLIVE, width=2)
+# ---- hero right of it: story 1 Papua (dark olive, inverted) ----
+rect(340, 0, 700, 200, OLIVE_D)
+# mountain scene band
+d.polygon([(340, 200), (420, 162), (490, 200)], fill=OLIVE_M)
+d.polygon([(450, 200), (545, 154), (635, 200)], fill=OLIVE)
+d.polygon([(580, 200), (650, 168), (700, 200)], fill=OLIVE_P)
+d.ellipse([640, 12, 682, 54], fill=GOLD)
+chip(352, 10, "1  INDONESIA · PAPUA", RUST, font=F(13))
+d.text((352, 36), "UNREST TOLL", font=F(34), fill=IVORY)
+d.text((352, 72), "64 DEAD", font=F(44), fill=GOLD)
+text_block(352, 120, "Police said Friday: 62 dead in Papua + 2 in Kendari; "
+           "69 injured, 11,111 displaced; 39 dead in Wamena. Unrest mainly 1–2 Dec.",
+           F(13, False), IVORY, 336, 16, 3)
+chip(352, 172, "Reuters · AP — OFFICIAL", IVORY, fg=INK, font=F(11))
+
+# ---- dark rust number strip, under heroes ----
+rect(52, 200, 700, 244, RUST)
 nums = [("64", "Papua toll"), ("-6,000", "US Nov jobs"), ("6.00%", "India repo"),
         ("~$51,100", "Bitcoin Fri"), ("8,700t", "N. Korea sub"), ("23 yrs", "Yoon sentence")]
 for i, (big, small) in enumerate(nums):
-    x = 10 + i * 108
-    d.text((x, 257), big, font=F(17), fill=RUST if i in (0, 1) else OLIVE_D)
-    d.text((x, 279), small, font=F(10, False), fill=INK)
+    x = 62 + i * 108
+    d.text((x, 205), big, font=F(17), fill=IVORY)
+    d.text((x, 226), small, font=F(10, False), fill=(255, 226, 196))
     if i:
-        d.line([(x - 8, 258), (x - 8, 290)], fill=OLIVE_M, width=1)
+        d.line([(x - 8, 206), (x - 8, 238)], fill=GOLD, width=1)
 
 # ---- main cards 2,3,4,6-13 + legend ----
 cards = [
@@ -128,22 +128,23 @@ cards = [
 ]
 for idx, (num, title, body) in enumerate(cards):
     col, row = idx % 3, idx // 3
-    x0, y0 = col * 219, 298 + row * 99
-    x1, y1 = x0 + 219, y0 + 99
-    rect(x0, y0, x1, y1, WHITE if (col + row) % 2 == 0 else IVORY_D,
+    x0, y0 = 52 + col * 216, 244 + row * 93
+    x1, y1 = x0 + 216, y0 + 93
+    dark = (col + row) % 2 == 0
+    rect(x0, y0, x1, y1, OLIVE_D if dark else IVORY_D,
          outline=OLIVE_M, width=1)
-    d.ellipse([x0 + 7, y0 + 7, x0 + 31, y0 + 31], fill=OLIVE if idx % 2 else RUST)
+    d.ellipse([x0 + 7, y0 + 6, x0 + 31, y0 + 30], fill=GOLD if dark else RUST)
     tw = d.textlength(num, font=F(13))
-    d.text((x0 + 19 - tw / 2, y0 + 11), num, font=F(13), fill=WHITE)
-    d.text((x0 + 36, y0 + 10), title, font=F(13), fill=OLIVE_D)
-    text_block(x0 + 9, y0 + 34, body, F(11, False), INK, 202, 13, 5)
-# legend card (12th cell)
-x0, y0 = 438, 595
-rect(x0, y0, 656, 694, OLIVE_D)
-d.text((x0 + 10, y0 + 8), "HOW TO READ", font=F(15), fill=IVORY)
+    d.text((x0 + 19 - tw / 2, y0 + 10), num, font=F(13), fill=INK if dark else WHITE)
+    d.text((x0 + 36, y0 + 9), title, font=F(13), fill=GOLD if dark else OLIVE_D)
+    text_block(x0 + 9, y0 + 31, body, F(11, False), IVORY if dark else INK, 202, 11, 5)
+# legend card (12th cell, pale inverted)
+x0, y0 = 484, 523
+rect(x0, y0, 700, 616, IVORY)
+d.text((x0 + 10, y0 + 8), "HOW TO READ", font=F(15), fill=RUST)
 text_block(x0 + 10, y0 + 32, "13 main stories numbered 1–13. CLAIM = unverified. "
            "28 more Friday stories, 14–41, at right. Sources on every story.",
-           F(11, False), IVORY, 200, 14, 4)
+           F(11, False), INK, 200, 14, 4)
 
 # ---- ALSO column 14-41, pale right column ----
 also = [
@@ -176,35 +177,35 @@ also = [
  "M5.3 quake 12:47 UTC, 113km NW of Lata, Solomon Is., 10km deep — USGS",
  "Baroda 167/3 beat Vidarbha 162 by 7 wkts; Sunday final v Andhra — Hollywoodbets",
 ]
-rect(656, 36, 972, H, IVORY)
-d.line([(656, 36), (656, H)], fill=OLIVE, width=3)
-d.text((668, 42), "ALSO FRIDAY · 14–41", font=F(17), fill=OLIVE_D)
+rect(700, 0, W, 986, OLIVE_D)
+d.line([(700, 0), (700, 986)], fill=GOLD, width=3)
+d.text((712, 8), "ALSO FRIDAY · 14–41", font=F(17), fill=GOLD)
 for i, item in enumerate(also):
-    y = 68 + i * 34
+    y = 36 + i * 33
     if i % 2 == 0:
-        rect(660, y - 2, 968, y + 32, (246, 240, 219))
-    d.text((666, y + 4), str(14 + i), font=F(12), fill=RUST)
-    text_block(694, y, item, F(11, True), INK, 272, 14, 2)
+        rect(704, y - 2, 1020, y + 31, OLIVE)
+    d.text((710, y + 4), str(14 + i), font=F(12), fill=GOLD)
+    text_block(738, y, item, F(11, True), IVORY, 278, 14, 2)
 
-# ---- DATE CHECK, dark olive bottom-left ----
-rect(0, 694, 240, H, OLIVE_D)
-d.text((12, 704), "DATE CHECK", font=F(20), fill=GOLD)
-d.text((12, 728), "NOT FRIDAY NEWS", font=F(13), fill=IVORY)
-text_block(12, 752, "Quarantined Thu 3 Dec: Hormuz 1-tanker claim (3-tanker claim also "
+# ---- DATE CHECK, pale ivory bottom-centre (inverted) ----
+rect(452, 616, 700, 986, IVORY)
+d.text((464, 626), "DATE CHECK", font=F(20), fill=RUST)
+d.text((464, 650), "NOT FRIDAY NEWS", font=F(13), fill=OLIVE_D)
+text_block(464, 674, "Quarantined Thu 3 Dec: Hormuz 1-tanker claim (3-tanker claim also "
            "1 Dec) · Gaza 22,500 tents announced · Houthi debris injured 4 in Riyadh · "
            "Sarov blast Thu night, disclosed Fri · Papua unrest mainly 1–2 Dec · "
            "Ethiopia amendments passed Thu.",
-           F(11, False), IVORY, 216, 14, 9)
-text_block(12, 892, "Also 3 Dec, not today: González back in Venezuela · Carney 2030 "
+           F(11, False), INK, 224, 14, 9)
+text_block(464, 830, "Also 3 Dec, not today: González back in Venezuela · Carney 2030 "
            "emissions miss · Kyiv mall strike, 4 dead · Nepal 3,915 declared dead · "
            "WMO El Niño warning · Kim Jong Un home from China · Huang Senate testimony.",
-           F(11, False), OLIVE_P, 216, 14, 9)
+           F(11, False), (70, 66, 48), 224, 14, 9)
 
-# ---- map, pale ivory centre-bottom, numbered pins ----
-rect(240, 694, 656, H, (248, 243, 222))
-d.text((252, 704), "WHERE IT HAPPENED", font=F(17), fill=OLIVE_D)
-d.text((492, 708), "pins = numbers", font=F(11, False), fill=INK)
-MX0, MY0, MW, MH = 250, 734, 396, 272
+# ---- map, dark bottom-left quadrant, numbered pins ----
+rect(52, 616, 452, 986, (24, 32, 18))
+d.text((64, 626), "WHERE IT HAPPENED", font=F(17), fill=GOLD)
+d.text((320, 630), "pins = numbers", font=F(11, False), fill=IVORY)
+MX0, MY0, MW, MH = 62, 660, 380, 306
 def proj(lon, lat):
     return (MX0 + (lon + 180) / 360 * MW, MY0 + (76 - lat) / 138 * MH)
 continents = [
@@ -215,7 +216,7 @@ continents = [
  [(113,-22),(114,-34),(124,-33),(136,-35),(146,-39),(150,-37),(153,-27),(146,-19),(142,-11),(136,-12),(132,-11),(126,-14),(122,-17),(113,-22)],
 ]
 for poly in continents:
-    d.polygon([proj(lon, lat) for lon, lat in poly], fill=OLIVE_M, outline=OLIVE)
+    d.polygon([proj(lon, lat) for lon, lat in poly], fill=OLIVE_P, outline=GOLD)
 pins = [(1,138,-4,-14,-16),(2,43,55,-14,-14),(3,44,57,10,-16),(4,34,32,-16,2),
         (5,57,27,8,4),(6,3,49,-14,-12),(7,-77,39,0,0),(8,73,19,0,4),
         (9,-32,16,0,0),(10,-122,37,-6,-14),(11,127,37,8,8),(12,126,40,10,-14),
